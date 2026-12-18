@@ -1,0 +1,48 @@
+:root{--bg:#2a1250;--bg2:#4b1d7a;--ink:#fff;--mut:#c9b6ee;--acc:#ff9f1c;--acc2:#ffd166;--ok:#2ec4b6;--card:#6a2fb0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg))}
+#app{height:100%;max-width:560px;margin:0 auto;position:relative;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{display:none;height:100%;padding:18px 18px 14px;flex-direction:column;align-items:center;overflow-y:auto}
+.screen.active{display:flex}
+#menu,#result{justify-content:center;text-align:center;gap:6px}
+.logo{font-size:56px;line-height:1}
+h1{margin:6px 0 2px;font-size:clamp(30px,9vw,44px);line-height:1.05;letter-spacing:-.5px}
+h1 span{color:var(--acc)}
+h2{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--mut);font-weight:700}
+.tag{margin:4px 12px 12px;color:var(--mut);font-size:15px}
+.group{width:100%;margin:6px 0}
+.seg{display:flex;gap:6px;background:rgba(0,0,0,.25);padding:5px;border-radius:14px}
+.seg button{flex:1;border:0;background:transparent;color:var(--mut);font-weight:600;font-size:14px;font-family:inherit;padding:11px 4px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#2a1250}
+button.big{width:100%;margin-top:14px;border:0;border-radius:16px;padding:16px;font-weight:800;font-size:19px;font-family:inherit;background:linear-gradient(180deg,var(--acc2),var(--acc));color:#2a1250;box-shadow:0 5px 0 #c26d00;cursor:pointer}
+button.big:active{transform:translateY(3px);box-shadow:0 2px 0 #c26d00}
+button.link{margin-top:8px;background:none;border:0;color:var(--mut);font-weight:600;font-size:15px;font-family:inherit;padding:10px;text-decoration:underline;cursor:pointer}
+button.icon{width:42px;height:42px;border-radius:12px;border:0;background:rgba(0,0,0,.28);color:var(--ink);font-size:18px;cursor:pointer}
+
+#game{justify-content:flex-start;gap:10px;padding-top:10px}
+#game header{display:flex;gap:8px;align-items:center;width:100%}
+.score{flex:1;text-align:center;background:rgba(0,0,0,.25);border-radius:14px;padding:6px 4px;border:2px solid transparent;transition:.2s}
+.score b{display:block;font-size:12px;color:var(--mut);letter-spacing:.5px}
+.score span{font-size:26px;font-weight:800}
+.score.turn{border-color:var(--acc);background:rgba(255,159,28,.18)}
+#status{min-height:24px;font-weight:700;color:var(--acc2);font-size:16px}
+.boardwrap{flex:1;width:100%;display:flex;align-items:center;justify-content:center;min-height:0}
+#board{--n:4;width:min(100%,calc(100svh - 250px));aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n),1fr);grid-template-rows:repeat(var(--n),1fr);gap:calc(24cqw/var(--n)/4);container-type:inline-size}
+.card{position:relative;border:0;padding:0;background:none;perspective:600px;cursor:pointer;font-size:calc(52cqw/var(--n))}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .35s}
+.card.up .inner,.card.done .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14%;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.back{background:linear-gradient(145deg,#8a4fe0,var(--card));box-shadow:0 3px 0 #3d1478;color:rgba(255,255,255,.35);font-weight:800}
+.front{transform:rotateY(180deg);background:#fff7e6;box-shadow:0 3px 0 #d8c8a0}
+.card.done .front{background:#c8f5ee;box-shadow:0 3px 0 #86cdc3}
+.card.done{pointer-events:none}
+.card.done .inner{animation:pop .4s .3s}
+@keyframes pop{50%{transform:rotateY(180deg) scale(1.12)}}
+#moves{color:var(--mut);font-size:13px;padding-bottom:4px}
+#modal{position:absolute;inset:0;background:rgba(10,0,30,.7);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}
+#modal[hidden]{display:none}
+.card-modal{background:var(--bg);border:2px solid var(--card);border-radius:20px;padding:20px;width:100%}
+.card-modal h2{font-size:18px;color:var(--acc2);text-transform:none;letter-spacing:0}
+.card-modal ol{padding-left:20px;line-height:1.7;margin:0 0 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

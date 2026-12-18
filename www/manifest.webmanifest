@@ -1,0 +1,15 @@
+{
+  "name": "Memory Match Madness",
+  "short_name": "Match Madness",
+  "description": "Flip strategic pairs and claim ultimate victory. Play against bots or a friend.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2a1250",
+  "theme_color": "#2a1250",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
